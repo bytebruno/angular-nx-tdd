@@ -1,7 +1,8 @@
 <div class="grid">
-  <photos-photo-card
-    *ngFor="let photo of photos; trackBy: trackById"
-    [photo]="photo"
-    (clickEventEmitter)="cardClicked($event)"
-  ></photos-photo-card>
+  @for (photo of photos; track trackById($index, photo)) {
+    <photos-photo-card
+      [photo]="photo"
+      (clickEventEmitter)="cardClicked($event)"
+    ></photos-photo-card>
+  }
 </div>

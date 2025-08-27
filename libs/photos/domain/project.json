@@ -3,8 +3,8 @@
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/photos/domain/src",
   "prefix": "photos",
-  "tags": ["domain:photos", "type:domain-logic"],
   "projectType": "library",
+  "tags": ["domain:photos", "type:domain-logic"],
   "targets": {
     "test": {
       "executor": "@nx/jest:jest",
