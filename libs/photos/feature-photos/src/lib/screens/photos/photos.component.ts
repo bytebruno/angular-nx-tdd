@@ -1,10 +1,22 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Photo, PhotosFacade } from '@angular-nx-tdd/photos/domain';
 import { Subject, takeUntil } from 'rxjs';
+import { AsyncPipe, NgIf } from '@angular/common';
+import { PhotoGridComponent } from '../../components/photo-grid/photo-grid.component';
+import { SpinnerComponent } from '@angular-nx-tdd/shared/ui-common';
+import { ScrollTrackerComponent } from '@angular-nx-tdd/shared/util-ui';
 
 @Component({
   selector: 'photos-photos',
   templateUrl: './photos.component.html',
+  standalone: true,
+  imports: [
+    AsyncPipe,
+    NgIf,
+    PhotoGridComponent,
+    SpinnerComponent,
+    ScrollTrackerComponent,
+  ],
 })
 export class PhotosComponent implements OnInit, OnDestroy {
   private componentDestroyed$ = new Subject<void>();
@@ -48,7 +60,7 @@ export class PhotosComponent implements OnInit, OnDestroy {
     this.photosFacade.load();
   }
 
-  saveAsFavorite(photo: Photo | null): void {
+  saveAsFavorite(photo: any): void {
     if (photo === null) return;
     this.photosFacade.saveAsFavorite(photo);
   }

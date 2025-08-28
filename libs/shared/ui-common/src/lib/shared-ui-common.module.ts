@@ -7,8 +7,8 @@ import { HeaderComponent } from './components/header/header.component';
 import { SpinnerComponent } from './components/spinner/spinner.component';
 
 @NgModule({
-  imports: [CommonModule, RouterModule, MaterialModule],
-  declarations: [MainLayoutComponent, HeaderComponent, SpinnerComponent],
+  imports: [CommonModule, RouterModule, MaterialModule, MainLayoutComponent, HeaderComponent, SpinnerComponent],
+  declarations: [],
   exports: [MainLayoutComponent, MaterialModule, SpinnerComponent],
 })
 export class SharedUiCommonModule {}

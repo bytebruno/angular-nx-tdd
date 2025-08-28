@@ -17,14 +17,13 @@ import { PhotoDetailComponent } from './screens/photo-detail/photo-detail.compon
     PhotosFeaturePhotosRoutingModule,
     SharedUiCommonModule,
     SharedUtilUiModule,
-  ],
-  declarations: [
     PhotosComponent,
     FavoritesComponent,
     PhotoCardComponent,
     PhotoGridComponent,
     PhotoDetailComponent,
   ],
+  declarations: [],
   exports: [PhotosComponent],
 })
 export class PhotosFeaturePhotosModule {}
